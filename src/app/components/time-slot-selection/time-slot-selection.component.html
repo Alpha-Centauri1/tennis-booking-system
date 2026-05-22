@@ -1,0 +1,41 @@
+<div class="time-slot-selection">
+  @if (error()) {
+  <div class="flex items-start gap-3 p-4 rounded-xl bg-red-50 border border-red-100 mb-6" role="alert">
+    <svg class="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+      <path fill-rule="evenodd"
+        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+        clip-rule="evenodd"></path>
+    </svg>
+    <p class="text-sm text-red-700">{{ error() }}</p>
+  </div>
+  }
+  <div class="mb-6">
+    <h2 class="text-lg font-semibold text-neutral-900 mb-1">Select a Time Slot</h2>
+    <p class="text-sm text-neutral-500">Choose an available slot from the grid below</p>
+    <div class="mt-5">
+      @if (loading() && courts().length === 0) {
+      <div class="space-y-3">
+        <div class="skeleton h-10 w-48 rounded-lg"></div>
+        <div class="skeleton h-64 w-full rounded-xl"></div>
+      </div>
+      } @else {
+      <app-timeline [courts]="courts()" [timeSlots]="timeSlots()" [selectedDate]="selectedDate()"
+        [userSelectedSlot]="selectedSlot()" (slotSelected)="onSlotSelected($event)"
+        (dateChanged)="onDateChanged($event)"></app-timeline>
+      }
+    </div>
+  </div>
+  @if (selectedSlot()) {
+  <div class="flex items-center gap-3 p-4 rounded-xl bg-blue-50 border border-blue-100 animate-fade-in mt-6">
+    <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+      <svg class="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+    <div>
+      <p class="text-sm font-medium text-blue-800">Time slot selected</p>
+      <p class="text-xs text-blue-600">Click <strong>Next</strong> to continue</p>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,33 @@
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200/60">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="flex items-center justify-between h-14">
+      <div class="flex items-center gap-8">
+        <a routerLink="/home" class="text-[15px] font-semibold text-neutral-900 tracking-tight">
+          Tennis Booking
+        </a>
+        <div class="hidden sm:flex items-center gap-1">
+          <a routerLink="/home" routerLinkActive="bg-neutral-100 text-neutral-900"
+            [routerLinkActiveOptions]="{exact: false}"
+            class="px-3 py-1.5 rounded-full text-[13px] font-medium text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 transition-all">
+            Home
+          </a>
+          <a routerLink="/profile" routerLinkActive="bg-neutral-100 text-neutral-900"
+            [routerLinkActiveOptions]="{exact: false}"
+            class="px-3 py-1.5 rounded-full text-[13px] font-medium text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 transition-all">
+            Profile
+          </a>
+        </div>
+      </div>
+      @if (isAuthenticated()) {
+      <button (click)="logout()"
+        class="text-[13px] font-medium text-neutral-500 hover:text-neutral-900 px-3 py-1.5 rounded-full hover:bg-neutral-50 transition-all">
+        Sign out
+      </button>
+      }
+    </div>
+  </div>
+</nav>
+<main class="max-w-5xl mx-auto px-6 py-10">
+  <router-outlet />
+</main>
+<app-toast />

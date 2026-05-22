@@ -1,0 +1,97 @@
+<div class="max-w-3xl mx-auto animate-fade-in">
+  <div class="mb-10 text-center">
+    <h1 class="text-2xl font-bold text-neutral-900 tracking-tight">Book a Court</h1>
+    <p class="mt-2 text-sm text-neutral-500">Secure your spot in a few simple steps</p>
+  </div>
+  <div class="mb-10">
+    <div class="flex items-center justify-between max-w-sm mx-auto">
+      <div class="flex flex-col items-center gap-2">
+        <div
+          [class]="currentStep() >= 1
+          ? 'h-9 w-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold transition-all'
+          : 'h-9 w-9 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-400 flex items-center justify-center text-sm font-medium transition-all'">
+          @if (currentStep() > 1) {
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          } @else {
+          1
+          }
+        </div>
+        <span class="text-xs font-medium"
+          [class]="currentStep() >= 1 ? 'text-neutral-900' : 'text-neutral-400'">Time</span>
+      </div>
+      <div class="flex-1 h-px mx-3 mb-5" [class]="currentStep() >= 2 ? 'bg-blue-600' : 'bg-neutral-200'"></div>
+      <div class="flex flex-col items-center gap-2">
+        <div
+          [class]="currentStep() >= 2
+          ? 'h-9 w-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold transition-all'
+          : 'h-9 w-9 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-400 flex items-center justify-center text-sm font-medium transition-all'">
+          @if (currentStep() > 2) {
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          } @else {
+          2
+          }
+        </div>
+        <span class="text-xs font-medium"
+          [class]="currentStep() >= 2 ? 'text-neutral-900' : 'text-neutral-400'">Partners</span>
+      </div>
+      <div class="flex-1 h-px mx-3 mb-5" [class]="currentStep() >= 3 ? 'bg-blue-600' : 'bg-neutral-200'"></div>
+      <div class="flex flex-col items-center gap-2">
+        <div
+          [class]="currentStep() >= 3
+          ? 'h-9 w-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold transition-all'
+          : 'h-9 w-9 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-400 flex items-center justify-center text-sm font-medium transition-all'">
+          3
+        </div>
+        <span class="text-xs font-medium"
+          [class]="currentStep() >= 3 ? 'text-neutral-900' : 'text-neutral-400'">Confirm</span>
+      </div>
+    </div>
+  </div>
+  <div class="card mb-6">
+    <div class="p-6 sm:p-8">
+      @if (currentStep() === 1) {
+      <div class="animate-slide-in-right">
+        <app-time-slot-selection (timeSlotSelected)="onTimeSlotSelected($event)"></app-time-slot-selection>
+      </div>
+      }
+      @if (currentStep() === 2) {
+      <div class="animate-slide-in-right">
+        <app-partner-selection (partnersSelected)="onPartnersSelected($event)"></app-partner-selection>
+      </div>
+      }
+      @if (currentStep() === 3) {
+      <div class="animate-slide-in-right">
+        <app-confirmation [timeSlot]="selectedTimeSlot()!" [partners]="selectedPartners()"
+          (reservationCreated)="onReservationCreated($event)">
+        </app-confirmation>
+      </div>
+      }
+    </div>
+  </div>
+  <div class="flex items-center justify-between">
+    <div class="flex gap-3">
+      @if (currentStep() > 1) {
+      <button (click)="previousStep()" class="btn btn-secondary btn-md">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back
+      </button>
+      }
+      <button (click)="cancel()" class="btn btn-secondary btn-md text-neutral-500 hover:text-red-600">
+        Cancel
+      </button>
+    </div>
+    @if (currentStep() < 3) { <button (click)="nextStep()" [disabled]="!canProceed()" class="btn btn-primary btn-md">
+      Next
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+      </button>
+      }
+  </div>
+</div>

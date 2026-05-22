@@ -1,0 +1,62 @@
+<div class="flex-1 flex items-center justify-center px-6 py-12">
+  <div class="w-full max-w-sm space-y-6 animate-fade-in">
+    <div class="text-center">
+      <h1 class="text-2xl font-bold text-neutral-900 tracking-tight">Welcome back</h1>
+      <p class="mt-2 text-sm text-neutral-500">Sign in to your tennis club account</p>
+    </div>
+    <div class="card">
+      <div class="p-6">
+        <form (ngSubmit)="onSubmit()" class="space-y-5">
+          @if (error()) {
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100 animate-fade-in">
+            <svg class="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                clip-rule="evenodd" />
+            </svg>
+            <p class="text-sm text-red-700">{{ error() }}</p>
+          </div>
+          }
+          <div>
+            <label for="email-address" class="form-label">Email address</label>
+            <input id="email-address" name="email" type="email" autocomplete="email" required [value]="email()"
+              (input)="updateEmail($any($event.target).value)" (blur)="onEmailBlur()" class="form-input"
+              [class.border-red-300]="emailError" placeholder="you&#64;example.com" [disabled]="loading()"
+              [attr.aria-invalid]="emailError ? 'true' : 'false'"
+              [attr.aria-describedby]="emailError ? 'email-error' : null" />
+            @if (emailError) {
+            <p id="email-error" class="form-error">{{ emailError }}</p>
+            }
+          </div>
+          <div>
+            <label for="password" class="form-label">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required
+              [value]="password()" (input)="updatePassword($any($event.target).value)" (blur)="onPasswordBlur()"
+              class="form-input" [class.border-red-300]="passwordError" placeholder="••••••••" [disabled]="loading()"
+              [attr.aria-invalid]="passwordError ? 'true' : 'false'"
+              [attr.aria-describedby]="passwordError ? 'password-error' : null" />
+            @if (passwordError) {
+            <p id="password-error" class="form-error">{{ passwordError }}</p>
+            }
+          </div>
+          <button type="submit" [disabled]="loading() || !isFormValid" class="btn btn-primary btn-lg w-full">
+            @if (loading()) {
+            <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
+            </svg>
+            Signing in…
+            } @else {
+            Sign in
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+    <p class="text-center text-xs text-neutral-400">
+      Demo: Use any email/password from the seed data
+    </p>
+  </div>
+</div>
